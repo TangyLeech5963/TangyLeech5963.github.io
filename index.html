@@ -15,7 +15,8 @@ const characters=[
 {name:'シャノン',en:'SHANNON',image:'shannon.jpg',url:'shannon.html'},
 {name:'Zui',en:'ZUI',image:'zui.jpg',url:'zui.html'},
 {name:'たたむ',en:'TATAM',image:'tatam.jpg',url:'tatam.html'},
-{name:'カラス',en:'KARASU',image:'karasu.jpg',url:'karasu.html'}
+{name:'カラス',en:'KARASU',image:'karasu.jpg',url:'karasu.html'},
+{name:'ザリ',en:'ZARI',image:'zari.jpg',url:'zari.html'}
 ];
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 for(const c of characters){const card=el('article','card'),art=el('div','art');if(c.image){const img=el('img');img.src=c.image;img.alt=c.name;art.append(img)}else art.textContent=c.en[0];const body=el('div','content');body.append(el('h3','',c.name),el('p','eyebrow',c.en));card.append(art,body);if(c.url){const link=el('a','','プロフィール・プロンプトを見る →');link.href=c.url;link.style.color='var(--accent)';body.append(link);const wrap=el('a');wrap.href=c.url;art.replaceWith(wrap);wrap.append(art)}else body.append(el('p','','準備中'));document.querySelector('#characters-grid').append(card)}
